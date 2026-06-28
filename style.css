@@ -1,9 +1,9 @@
 /* Palette Moderne : Bleu Professionnel, Ardoise et Blanc Net */
 :root {
-    --primary-color: #1a252f;
+    --primary-color: #b7a7c0;
     --accent-color: #3498db;
-    --text-dark: #2c3e50;
-    --text-light: #7f8c8d;
+    --text-dark: #030506;
+    --text-light: #0f1616;
     --bg-light: #f8f9fa;
     --border-color: #e2e8f0;
 }
