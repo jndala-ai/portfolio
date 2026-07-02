@@ -1,1034 +1,226 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Joel NDALA KAVULA — Développeur FULLSTACK Créatif</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital,wght@0,400;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            inter: ['Inter', 'sans-serif'],
-            instrument: ['Instrument Serif', 'serif'],
-            grotesk: ['Space Grotesk', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', sans-serif; font-feature-settings: "cv11", "ss01"; background: #050505; color: #fff; overflow-x: hidden; }
-    html { scroll-behavior: smooth; }
-
-    /* Scrollbar */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #050505; }
-    ::-webkit-scrollbar-thumb { background: #262626; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #404040; }
-
-    /* Background Grid */
-    .bg-grid {
-      background-image: linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse 80% 80% at 50% 0%, black 40%, transparent 100%);
-    }
-
-    /* Stars */
-    .stars {
-      background-image: 
-        radial-gradient(1px 1px at 20px 30px, #fff, transparent),
-        radial-gradient(1px 1px at 80px 60px, #fff, transparent),
-        radial-gradient(1px 1px at 150px 20px, #fff, transparent),
-        radial-gradient(1px 1px at 200px 80px, #fff, transparent),
-        radial-gradient(1px 1px at 300px 40px, #fff, transparent),
-        radial-gradient(1px 1px at 50px 100px, #fff, transparent),
-        radial-gradient(1px 1px at 250px 120px, #fff, transparent);
-      background-size: 350px 150px;
-      opacity: 0.15;
-    }
-
-    /* Fade In Up */
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(30px); filter: blur(4px); }
-      to { opacity: 1; transform: translateY(0); filter: blur(0); }
-    }
-    .animate-fade-in-up {
-      opacity: 0;
-      animation: fadeInUp 0.8s ease-out forwards;
-    }
-    .delay-100 { animation-delay: 100ms; }
-    .delay-200 { animation-delay: 200ms; }
-    .delay-300 { animation-delay: 300ms; }
-    .delay-400 { animation-delay: 400ms; }
-    .delay-500 { animation-delay: 500ms; }
-    .delay-600 { animation-delay: 600ms; }
-    .delay-700 { animation-delay: 700ms; }
-
-    /* Scroll Reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      filter: blur(4px);
-      transition: all 0.8s ease-out;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-      filter: blur(0);
-    }
-
-    /* Beam Border */
-    @keyframes beam {
-      0% { offset-distance: 0%; }
-      100% { offset-distance: 100%; }
-    }
-    .beam-border {
-      position: relative;
-      overflow: hidden;
-      border-radius: 12px;
-    }
-    .beam-border::before {
-      content: '';
-      position: absolute;
-      inset: -1px;
-      border-radius: 12px;
-      padding: 1px;
-      background: conic-gradient(from 0deg, transparent 0 340deg, rgba(204,246,85,0.7) 360deg);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      animation: spin 4s linear infinite;
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-    .beam-border:hover::before {
-      opacity: 1;
-    }
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    /* Gradient Text */
-    .gradient-text {
-      background: linear-gradient(to bottom, #FFFFFF, #FFFFFF, #71717A);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    /* Hero Glow */
-    .hero-glow {
-      background: radial-gradient(ellipse at top, rgba(250,204,21,0.1), rgba(5,5,5,0.1), transparent);
-    }
-    .section-glow-lime {
-      background: radial-gradient(ellipse at center, rgba(204,246,85,0.04), transparent 70%);
-    }
-    .section-glow-amber {
-      background: radial-gradient(ellipse at center, rgba(250,204,21,0.04), transparent 70%);
-    }
-
-    /* Card Hover */
-    .project-card {
-      transition: all 0.4s ease;
-    }
-    .project-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 0 40px -10px rgba(204,246,85,0.15);
-    }
-    .project-card:hover .project-img {
-      transform: scale(1.05);
-    }
-    .project-card:hover .project-arrow {
-      transform: translateX(4px);
-    }
-
-    /* Skill bar animation */
-    .skill-bar-fill {
-      width: 0;
-      transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    }
-    .skill-bar-fill.animated {
-      width: var(--target-width);
-    }
-
-    /* Nav link hover */
-    .nav-link {
-      position: relative;
-      transition: color 0.3s ease;
-    }
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 1px;
-      background: #CCF655;
-      transition: width 0.3s ease;
-    }
-    .nav-link:hover::after {
-      width: 100%;
-    }
-    .nav-link:hover {
-      color: #CCF655;
-    }
-
-    /* Floating animation */
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-    .animate-float {
-      animation: float 6s ease-in-out infinite;
-    }
-
-    /* Pulse dot */
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(1.5); }
-    }
-    .pulse-dot {
-      animation: pulse-dot 2s ease-in-out infinite;
-    }
-
-    /* Marquee */
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .animate-marquee {
-      animation: marquee 30s linear infinite;
-    }
-
-    /* Magnetic button */
-    .magnetic-btn {
-      transition: all 0.3s ease;
-    }
-    .magnetic-btn:hover {
-      background: #CCF655;
-      color: #000;
-      box-shadow: 0 0 30px rgba(204,246,85,0.3);
-    }
-
-    /* Toast */
-    @keyframes slideInRight {
-      from { transform: translateX(100%); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
-    }
-    @keyframes slideOutRight {
-      from { transform: translateX(0); opacity: 1; }
-      to { transform: translateX(100%); opacity: 0; }
-    }
-    .toast-in { animation: slideInRight 0.4s ease-out forwards; }
-    .toast-out { animation: slideOutRight 0.4s ease-in forwards; }
-
-    /* Mobile menu */
-    .mobile-menu {
-      transform: translateX(100%);
-      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    }
-    .mobile-menu.open {
-      transform: translateX(0);
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joel Ndala Kavula | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="font-inter antialiased">
-
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed top-6 right-6 z-[200] flex flex-col gap-3"></div>
-
-  <!-- Background Effects -->
-  <div class="fixed inset-0 bg-grid pointer-events-none z-0"></div>
-  <div class="fixed inset-0 stars pointer-events-none z-0"></div>
-
-  <!-- Navigation -->
-  <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-[100] w-[calc(100%-48px)] max-w-4xl">
-    <div class="flex items-center justify-between h-12 bg-neutral-900/80 backdrop-blur-xl rounded-full pl-6 pr-2 border border-white/10 shadow-2xl">
-      <a href="#" class="font-instrument text-xl tracking-tight">Portfolio</a>
-      <!-- Desktop Nav -->
-      <div class="hidden md:flex items-center gap-8">
-        <a href="#about" class="nav-link text-sm font-medium text-neutral-400">À propos</a>
-        <a href="#projects" class="nav-link text-sm font-medium text-neutral-400">Projets</a>
-        <a href="#skills" class="nav-link text-sm font-medium text-neutral-400">Compétences</a>
-        <a href="#contact" class="nav-link text-sm font-medium text-neutral-400">Contact</a>
-      </div>
-      <div class="flex items-center gap-2">
-        <a href="#contact" class="hidden sm:inline-flex magnetic-btn bg-white text-black text-xs font-semibold uppercase tracking-wider px-5 py-2.5 rounded-full">
-          Me contacter
-        </a>
-        <!-- Mobile Menu Button -->
-        <button id="menu-toggle" class="md:hidden w-8 h-8 flex flex-col items-center justify-center gap-1.5 rounded-full hover:bg-white/10 transition-colors">
-          <span class="block w-4 h-px bg-white transition-all" id="menu-line-1"></span>
-          <span class="block w-4 h-px bg-white transition-all" id="menu-line-2"></span>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Mobile Menu -->
-  <div id="mobile-menu" class="mobile-menu fixed inset-0 z-[99] bg-neutral-950/98 backdrop-blur-xl flex flex-col items-center justify-center gap-8">
-    <a href="#about" class="mobile-nav-link text-3xl font-light text-neutral-300 hover:text-[#CCF655] transition-colors">À propos</a>
-    <a href="#projects" class="mobile-nav-link text-3xl font-light text-neutral-300 hover:text-[#CCF655] transition-colors">Projets</a>
-    <a href="#skills" class="mobile-nav-link text-3xl font-light text-neutral-300 hover:text-[#CCF655] transition-colors">Compétences</a>
-    <a href="#contact" class="mobile-nav-link text-3xl font-light text-neutral-300 hover:text-[#CCF655] transition-colors">Contact</a>
-  </div>
-
-  <!-- Hero Section -->
-  <section class="relative min-h-screen flex items-center justify-center pt-20 pb-24 px-6">
-    <div class="hero-glow absolute inset-0 pointer-events-none"></div>
-    <div class="relative z-10 max-w-[1400px] mx-auto text-center">
-      <!-- Status Badge -->
-      <div class="animate-fade-in-up inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm mb-8">
-        <span class="w-2 h-2 rounded-full bg-green-400 pulse-dot"></span>
-        <span class="text-xs font-mono tracking-[0.25em] uppercase text-neutral-400">Disponible pour projets</span>
-      </div>
-
-      <!-- Main Heading -->
-      <h1 class="animate-fade-in-up delay-100 text-5xl md:text-7xl lg:text-[96px] font-medium leading-[0.95] tracking-tighter gradient-text mb-8">
-        Joel NDALA KAVULA<br>
-        <span class="font-instrument italic font-normal text-[#CCF655]" style="-webkit-text-fill-color: #CCF655;">Développeur Fullstack</span>
-      </h1>
-
-      <!-- Subtitle -->
-      <p class="animate-fade-in-up delay-200 text-lg md:text-xl font-light text-neutral-400 max-w-2xl mx-auto leading-relaxed mb-12">
-        Je conçois et développe des expériences numériques élégantes, performantes et mémorables. Du concept au code, chaque détail compte.
-      </p>
-
-      <!-- CTA Buttons -->
-      <div class="animate-fade-in-up delay-300 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="#projects" class="magnetic-btn inline-flex items-center gap-2 bg-white text-black text-sm font-semibold uppercase tracking-wider px-8 py-4 rounded-full">
-          Voir mes projets
-          <span class="iconify" data-icon="lucide:arrow-down-right" data-width="16"></span>
-        </a>
-        <a href="#contact" class="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider px-8 py-4 rounded-full border border-white/10 text-neutral-300 hover:border-[#CCF655]/40 hover:text-[#CCF655] transition-all">
-          Parlons ensemble
-        </a>
-      </div>
-
-      <!-- Scroll Indicator -->
-      <div class="animate-fade-in-up delay-500 mt-20 flex flex-col items-center gap-2">
-        <div class="w-px h-12 bg-gradient-to-b from-transparent to-neutral-600"></div>
-        <span class="text-[10px] font-mono tracking-[0.25em] uppercase text-neutral-600">Scroll</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Marquee -->
-  <div class="relative py-6 border-y border-white/5 overflow-hidden">
-    <div class="animate-marquee flex items-center gap-8 whitespace-nowrap">
-      <span class="text-sm font-mono tracking-[0.25em] uppercase text-neutral-600">React</span>
-      <span class="text-[#CCF655]/30">✦</span>
-      <span class="text-sm font-mono tracking-[0.25em] uppercase text-neutral-600">Next.js</span>
-      <span class="text-[#CCF655]/30">✦</span>
-      <span class="text-sm font-mono tracking-[0.25em] uppercase text-neutral-600">TypeScript</span>
-      <span class="text-[#CCF655]/30">✦</span>
-      <span class="text-sm font-mono tracking-[0.25em] uppercase text-neutral-600">Tailwind CSS</span>
-      <span class="text-[#CCF655]/30">✦</span>
-      <span class="text-sm font-mono tracking-[0.25em] uppercase text-neutral-600">Node.js</span>
-      <span class="text-[#CCF655]/30">✦</span>
-      <span class="text-sm font-mono tracking-[0.25em] uppercase text-neutral-600">Figma</span>
-      <span class="text-[#CCF655]/30">✦</span>
-      <span class="text-sm font-mono tracking-[0.25em] uppercase text-neutral-600">Three.js</span>
-      <span class="text-[#CCF655]/30">✦</span>
-      <span class="text-sm font-mono tracking-[0.25em] uppercase text-neutral-600">PostgreSQL</span>
-      <span class="text-[#CCF655]/30">✦</span>
-      <!-- Duplicate for seamless loop -->
-      <span class="text-sm font-mono tracking-[0.25em] uppercase text-neutral-600">React</span>
-      <span class="text-[#CCF655]/30">✦</span>
-      <span class="text-sm font-mono tracking-[0.25em] uppercase text-neutral-600">Next.js</span>
-      <span class="text-[#CCF655]/30">✦</span>
-      <span class="text-sm font-mono tracking-[0.25em] uppercase text-neutral-600">TypeScript</span>
-      <span class="text-[#CCF655]/30">✦</span>
-      <span class="text-sm font-mono tracking-[0.25em] uppercase text-neutral-600">Tailwind CSS</span>
-      <span class="text-[#CCF655]/30">✦</span>
-      <span class="text-sm font-mono tracking-[0.25em] uppercase text-neutral-600">Node.js</span>
-      <span class="text-[#CCF655]/30">✦</span>
-      <span class="text-sm font-mono tracking-[0.25em] uppercase text-neutral-600">Figma</span>
-      <span class="text-[#CCF655]/30">✦</span>
-      <span class="text-sm font-mono tracking-[0.25em] uppercase text-neutral-600">Three.js</span>
-      <span class="text-[#CCF655]/30">✦</span>
-      <span class="text-sm font-mono tracking-[0.25em] uppercase text-neutral-600">PostgreSQL</span>
-      <span class="text-[#CCF655]/30">✦</span>
-    </div>
-  </div>
-
-  <!-- About Section -->
-  <section id="about" class="relative py-24 md:py-32 px-6">
-    <div class="section-glow-lime absolute inset-0 pointer-events-none"></div>
-    <div class="relative z-10 max-w-[1400px] mx-auto">
-      <div class="grid lg:grid-cols-12 gap-16 items-start">
-        <!-- Left: Label -->
-        <div class="lg:col-span-4 reveal">
-          <span class="text-xs font-mono tracking-[0.25em] uppercase text-neutral-500 mb-4 block">01 — À propos</span>
-          <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium tracking-tighter gradient-text leading-tight">
-            Passionné par le<br>
-            <span class="font-instrument italic font-normal" style="color: #CCF655; -webkit-text-fill-color: #CCF655;">digital</span>
-          </h2>
+<body>
+    <header class="header-banner">
+        <div class="header-container">
+            <h1>Joel Ndala Kavula</h1>
+            <h2>Ingénieur Full-Stack &amp; Informaticien</h2>
+            <div class="contact-info">
+                <span><strong>Diplôme :</strong> Bac + 5 en Génie Informatique</span>
+                <span><strong>GitHub :</strong> <a href="https://github.com/jndala-ai" target="_blank" rel="noopener noreferrer">github.com/jndala-ai</a></span>
+            </div>
         </div>
-        <!-- Right: Content -->
-        <div class="lg:col-span-8 reveal" style="transition-delay: 150ms;">
-          <div class="space-y-6">
-            <p class="text-lg md:text-xl font-light text-neutral-400 leading-relaxed">
-              Avec plus de 5 ans d'expérience dans le développement web, je me spécialise dans la création d'interfaces modernes et de solutions numériques sur mesure.
+    </header>
+
+    <main class="main-container">
+        <section class="portfolio-section">
+            <h2 class="section-title">Profil Professionnel</h2>
+            <p>
+                Ingénieur diplômé en <strong>Génie Informatique</strong>, je me spécialise dans le développement d'applications web et logicielles robustes,
+                couvrant à la fois les architectures Back-End complexes et les interfaces utilisateur Front-End fluides. Ayant évolué sur des projets d'entreprise stratégiques,
+                je combine rigueur technique et pragmatisme pour concevoir des solutions performantes, sécurisées et scalables.
             </p>
-            <p class="text-base font-light text-neutral-500 leading-relaxed">
-              Mon approche combine une sensibilité design forte avec une expertise technique pointue. Je crois que les meilleurs produits naissent de la intersection entre l'esthétique et la fonctionnalité. Chaque projet est une opportunité de repousser les limites du possible.
+        </section>
+
+        <section class="portfolio-section">
+            <h2 class="section-title">Compétences Techniques</h2>
+            <div class="skills-grid">
+                <article class="skills-card">
+                    <h3>Développement Front-End</h3>
+                    <p>HTML5, CSS3, JavaScript (ES6+), TypeScript, React, Vue.js, Tailwind CSS. Conception d'interfaces responsives.</p>
+                </article>
+                <article class="skills-card">
+                    <h3>Développement Back-End</h3>
+                    <p>Node.js (Express), Python (Django/FastAPI), Java (Spring Boot), REST APIs, GraphQL.</p>
+                </article>
+                <article class="skills-card">
+                    <h3>Bases de Données</h3>
+                    <p>PostgreSQL, MySQL, MongoDB, Redis. Optimisation de requêtes complexes et modélisation.</p>
+                </article>
+                <article class="skills-card">
+                    <h3>DevOps &amp; Outils</h3>
+                    <p>Git, GitHub, Docker, CI/CD, Linux, Architecture Microservices.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="portfolio-section">
+            <h2 class="section-title">Projets Majeurs (Sélection d'Entreprise)</h2>
+            <p class="confidentiality-notice">
+                Note : En raison de clauses de confidentialité (NDA) liées à mes projets d'entreprise, les codes sources ne sont pas publics.
+                Les périmètres techniques et captures d'écran illustrent mes réalisations.
             </p>
-          </div>
 
-          <!-- Stats -->
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-12 pt-12 border-t border-white/5">
-            <div>
-              <div class="text-4xl lg:text-5xl font-light tracking-tighter text-white counter" data-target="50">0</div>
-              <div class="text-xs font-mono tracking-[0.2em] uppercase text-neutral-500 mt-2">Projets livrés</div>
-            </div>
-            <div>
-              <div class="text-4xl lg:text-5xl font-light tracking-tighter text-white counter" data-target="5">0</div>
-              <div class="text-xs font-mono tracking-[0.2em] uppercase text-neutral-500 mt-2">Ans d'exp.</div>
-            </div>
-            <div>
-              <div class="text-4xl lg:text-5xl font-light tracking-tighter text-white counter" data-target="30">0</div>
-              <div class="text-xs font-mono tracking-[0.2em] uppercase text-neutral-500 mt-2">Clients satisfaits</div>
-            </div>
-            <div>
-              <div class="text-4xl lg:text-5xl font-light tracking-tighter text-[#CCF655] counter" data-target="100">0</div>
-              <div class="text-xs font-mono tracking-[0.2em] uppercase text-neutral-500 mt-2">% de motivation</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects" class="relative py-24 md:py-32 px-6">
-    <div class="section-glow-amber absolute inset-0 pointer-events-none"></div>
-    <div class="relative z-10 max-w-[1400px] mx-auto">
-      <!-- Header -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal">
-        <div>
-          <span class="text-xs font-mono tracking-[0.25em] uppercase text-neutral-500 mb-4 block">02 — Projets</span>
-          <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium tracking-tighter gradient-text">
-            Travaux<br>
-            <span class="font-instrument italic font-normal" style="color: #FACC15; -webkit-text-fill-color: #FACC15;">sélectionnés</span>
-          </h2>
-        </div>
-        <p class="text-sm font-light text-neutral-500 max-w-sm leading-relaxed">
-          Une sélection de mes projets récents, du design à la mise en production.
-        </p>
-      </div>
-
-      <!-- Project Grid -->
-      <div class="grid md:grid-cols-2 gap-8">
-        <!-- Project 1 — Large -->
-        <div class="md:col-span-2 reveal">
-          <div class="project-card beam-border group bg-neutral-900/50 backdrop-blur-sm rounded-xl border border-white/5 overflow-hidden cursor-pointer">
-            <div class="grid lg:grid-cols-2">
-              <div class="overflow-hidden">
-                <img src="https://picsum.photos/seed/portfolio-dash-2024/800/500.jpg" alt="Project 1" class="project-img w-full h-64 lg:h-full object-cover transition-transform duration-700">
-              </div>
-              <div class="p-8 lg:p-12 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-3 mb-6">
-                    <span class="text-[10px] font-mono tracking-[0.25em] uppercase text-[#CCF655] bg-[#CCF655]/10 px-3 py-1 rounded-full">Web App</span>
-                    <span class="text-[10px] font-mono tracking-[0.25em] uppercase text-neutral-500">2024</span>
-                  </div>
-                  <h3 class="text-2xl lg:text-3xl font-medium tracking-tight mb-4">Tableau de bord analytique</h3>
-                  <p class="text-neutral-400 font-light leading-relaxed mb-8">Interface de data visualisation en temps réel avec graphiques interactifs, filtres avancés et export personnalisé.</p>
-                  <div class="flex flex-wrap gap-2">
-                    <span class="text-xs text-neutral-500 bg-white/5 px-3 py-1 rounded-full">React</span>
-                    <span class="text-xs text-neutral-500 bg-white/5 px-3 py-1 rounded-full">D3.js</span>
-                    <span class="text-xs text-neutral-500 bg-white/5 px-3 py-1 rounded-full">Node.js</span>
-                    <span class="text-xs text-neutral-500 bg-white/5 px-3 py-1 rounded-full">PostgreSQL</span>
-                  </div>
+            <article class="project-item">
+                <div class="project-header">
+                    <span class="project-title">Application de Gestion Logistique Intégrée</span>
+                    <span class="project-context">Projet Professionnel</span>
                 </div>
-                <div class="flex items-center gap-2 mt-8 text-[#CCF655] text-sm font-semibold uppercase tracking-wider">
-                  Voir le projet
-                  <span class="iconify project-arrow transition-transform duration-300" data-icon="lucide:arrow-right" data-width="16"></span>
+                <div class="project-badge">CONFIDENTIEL • ARCHITECTURE MICROSERVICES</div>
+                <p>Développement complet d'une solution interne de suivi de flux logistiques en temps réel. Conception et déploiement du module d'allocation dynamique des ressources permettant d'automatiser les processus métier de l'entreprise.</p>
+                <div class="project-tech"><strong>Technologies :</strong> React, Node.js, PostgreSQL, Docker, Redis.</div>
+            </article>
+
+            <article class="project-item">
+                <div class="project-header">
+                    <span class="project-title">Plateforme E-Commerce Haute Performance</span>
+                    <span class="project-context">Projet Professionnel</span>
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
+                <div class="project-badge">CONFIDENTIEL • SCALABILITÉ &amp; CACHING</div>
+                <p>Refonte complète de l'API de gestion des stocks et du tunnel de commande pour supporter de fortes charges lors des pics de trafic d'utilisateurs. Mise en place de mécanismes de cache agressifs.</p>
+                <div class="project-tech"><strong>Technologies :</strong> Python, Django, FastAPI, MySQL, Docker.</div>
+            </article>
 
-        <!-- Project 2 -->
-        <div class="reveal" style="transition-delay: 100ms;">
-          <div class="project-card beam-border group bg-neutral-900/50 backdrop-blur-sm rounded-xl border border-white/5 overflow-hidden cursor-pointer h-full">
-            <div class="overflow-hidden">
-              <img src="https://picsum.photos/seed/portfolio-ecom-2024/600/400.jpg" alt="Project 2" class="project-img w-full h-56 object-cover transition-transform duration-700">
-            </div>
-            <div class="p-8">
-              <div class="flex items-center gap-3 mb-4">
-                <span class="text-[10px] font-mono tracking-[0.25em] uppercase text-[#FACC15] bg-[#FACC15]/10 px-3 py-1 rounded-full">E-Commerce</span>
-                <span class="text-[10px] font-mono tracking-[0.25em] uppercase text-neutral-500">2024</span>
-              </div>
-              <h3 class="text-xl font-medium tracking-tight mb-3">Boutique de mode luxe</h3>
-              <p class="text-neutral-500 font-light text-sm leading-relaxed mb-6">Platforme e-commerce haut de gamme avec panier intelligent et paiement sécurisé.</p>
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span class="text-xs text-neutral-500 bg-white/5 px-3 py-1 rounded-full">Next.js</span>
-                <span class="text-xs text-neutral-500 bg-white/5 px-3 py-1 rounded-full">Stripe</span>
-                <span class="text-xs text-neutral-500 bg-white/5 px-3 py-1 rounded-full">Sanity</span>
-              </div>
-              <div class="flex items-center gap-2 text-[#CCF655] text-sm font-semibold uppercase tracking-wider">
-                Voir le projet
-                <span class="iconify project-arrow transition-transform duration-300" data-icon="lucide:arrow-right" data-width="16"></span>
-              </div>
-            </div>
-          </div>
-        </div>
+            <article class="project-item">
+                <div class="project-header">
+                    <span class="project-title">AI Historian Dashboard</span>
+                    <span class="project-context">Projet Professionnel</span>
+                </div>
+                <p>Tableau de bord analytique pour l'historisation des données industrielles, avec visualisation des tendances, alarmes et indicateurs de performance en temps réel.</p>
+                <div class="project-tech"><strong>Technologies :</strong> React, TypeScript, Node.js, PostgreSQL, Chart.js.</div>
+            </article>
 
-        <!-- Project 3 -->
-        <div class="reveal" style="transition-delay: 200ms;">
-          <div class="project-card beam-border group bg-neutral-900/50 backdrop-blur-sm rounded-xl border border-white/5 overflow-hidden cursor-pointer h-full">
-            <div class="overflow-hidden">
-              <img src="https://picsum.photos/seed/portfolio-saas-2024/600/400.jpg" alt="Project 3" class="project-img w-full h-56 object-cover transition-transform duration-700">
-            </div>
-            <div class="p-8">
-              <div class="flex items-center gap-3 mb-4">
-                <span class="text-[10px] font-mono tracking-[0.25em] uppercase text-[#CCF655] bg-[#CCF655]/10 px-3 py-1 rounded-full">SaaS</span>
-                <span class="text-[10px] font-mono tracking-[0.25em] uppercase text-neutral-500">2023</span>
-              </div>
-              <h3 class="text-xl font-medium tracking-tight mb-3">Outil de gestion de projet</h3>
-              <p class="text-neutral-500 font-light text-sm leading-relaxed mb-6">Application collaborative avec tableaux Kanban, chat intégré et automatisations.</p>
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span class="text-xs text-neutral-500 bg-white/5 px-3 py-1 rounded-full">TypeScript</span>
-                <span class="text-xs text-neutral-500 bg-white/5 px-3 py-1 rounded-full">Prisma</span>
-                <span class="text-xs text-neutral-500 bg-white/5 px-3 py-1 rounded-full">WebSocket</span>
-              </div>
-              <div class="flex items-center gap-2 text-[#CCF655] text-sm font-semibold uppercase tracking-wider">
-                Voir le projet
-                <span class="iconify project-arrow transition-transform duration-300" data-icon="lucide:arrow-right" data-width="16"></span>
-              </div>
-            </div>
-          </div>
-        </div>
+            <article class="project-item">
+                <div class="project-header">
+                    <span class="project-title">ControlLynx Dev</span>
+                    <span class="project-context">Projet Professionnel</span>
+                </div>
+                <p>Environnement de développement centralisé pour les modules ControlLynx, avec automatisation du workflow, gestion de versions et suivi des livraisons.</p>
+                <div class="project-tech"><strong>Technologies :</strong> Vue.js, Node.js, Express, MongoDB, Docker.</div>
+            </article>
 
-        <!-- Project 4 -->
-        <div class="reveal" style="transition-delay: 100ms;">
-          <div class="project-card beam-border group bg-neutral-900/50 backdrop-blur-sm rounded-xl border border-white/5 overflow-hidden cursor-pointer h-full">
-            <div class="overflow-hidden">
-              <img src="https://picsum.photos/seed/portfolio-3d-2024/600/400.jpg" alt="Project 4" class="project-img w-full h-56 object-cover transition-transform duration-700">
-            </div>
-            <div class="p-8">
-              <div class="flex items-center gap-3 mb-4">
-                <span class="text-[10px] font-mono tracking-[0.25em] uppercase text-[#FACC15] bg-[#FACC15]/10 px-3 py-1 rounded-full">3D / Web</span>
-                <span class="text-[10px] font-mono tracking-[0.25em] uppercase text-neutral-500">2023</span>
-              </div>
-              <h3 class="text-xl font-medium tracking-tight mb-3">Expérience immersive 3D</h3>
-              <p class="text-neutral-500 font-light text-sm leading-relaxed mb-6">Site vitrine avec scènes 3D interactives et animations cinématiques.</p>
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span class="text-xs text-neutral-500 bg-white/5 px-3 py-1 rounded-full">Three.js</span>
-                <span class="text-xs text-neutral-500 bg-white/5 px-3 py-1 rounded-full">GSAP</span>
-                <span class="text-xs text-neutral-500 bg-white/5 px-3 py-1 rounded-full">WebGL</span>
-              </div>
-              <div class="flex items-center gap-2 text-[#CCF655] text-sm font-semibold uppercase tracking-wider">
-                Voir le projet
-                <span class="iconify project-arrow transition-transform duration-300" data-icon="lucide:arrow-right" data-width="16"></span>
-              </div>
-            </div>
-          </div>
-        </div>
+            <article class="project-item">
+                <div class="project-header">
+                    <span class="project-title">ControlLynx Integrator App</span>
+                    <span class="project-context">Projet Professionnel</span>
+                </div>
+                <p>Application d'intégration de services pour connecter des équipements terrain, synchroniser les données et normaliser les échanges entre systèmes.</p>
+                <div class="project-tech"><strong>Technologies :</strong> React, FastAPI, REST API, Redis, PostgreSQL.</div>
+            </article>
 
-        <!-- Project 5 -->
-        <div class="reveal" style="transition-delay: 200ms;">
-          <div class="project-card beam-border group bg-neutral-900/50 backdrop-blur-sm rounded-xl border border-white/5 overflow-hidden cursor-pointer h-full">
-            <div class="overflow-hidden">
-              <img src="https://picsum.photos/seed/portfolio-mobile-2024/600/400.jpg" alt="Project 5" class="project-img w-full h-56 object-cover transition-transform duration-700">
-            </div>
-            <div class="p-8">
-              <div class="flex items-center gap-3 mb-4">
-                <span class="text-[10px] font-mono tracking-[0.25em] uppercase text-[#CCF655] bg-[#CCF655]/10 px-3 py-1 rounded-full">Mobile</span>
-                <span class="text-[10px] font-mono tracking-[0.25em] uppercase text-neutral-500">2023</span>
-              </div>
-              <h3 class="text-xl font-medium tracking-tight mb-3">Application fitness</h3>
-              <p class="text-neutral-500 font-light text-sm leading-relaxed mb-6">App de suivi sportif avec programmes personnalisés et tracking GPS.</p>
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span class="text-xs text-neutral-500 bg-white/5 px-3 py-1 rounded-full">React Native</span>
-                <span class="text-xs text-neutral-500 bg-white/5 px-3 py-1 rounded-full">Firebase</span>
-                <span class="text-xs text-neutral-500 bg-white/5 px-3 py-1 rounded-full">Expo</span>
-              </div>
-              <div class="flex items-center gap-2 text-[#CCF655] text-sm font-semibold uppercase tracking-wider">
-                Voir le projet
-                <span class="iconify project-arrow transition-transform duration-300" data-icon="lucide:arrow-right" data-width="16"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+            <article class="project-item">
+                <div class="project-header">
+                    <span class="project-title">Equipment Library Management</span>
+                    <span class="project-context">Projet Professionnel</span>
+                </div>
+                <p>Plateforme de gestion d'une bibliothèque d'équipements techniques, incluant classification, recherche avancée, fiches normalisées et cycle de validation.</p>
+                <div class="project-tech"><strong>Technologies :</strong> Angular, .NET API, SQL Server, Elasticsearch.</div>
+            </article>
 
-  <!-- Skills Section -->
-  <section id="skills" class="relative py-24 md:py-32 px-6">
-    <div class="section-glow-lime absolute inset-0 pointer-events-none"></div>
-    <div class="relative z-10 max-w-[1400px] mx-auto">
-      <!-- Header -->
-      <div class="text-center mb-16 reveal">
-        <span class="text-xs font-mono tracking-[0.25em] uppercase text-neutral-500 mb-4 block">03 — Compétences</span>
-        <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium tracking-tighter gradient-text">
-          Mon <span class="font-instrument italic font-normal" style="color: #CCF655; -webkit-text-fill-color: #CCF655;">expertise</span>
-        </h2>
-      </div>
+            <article class="project-item">
+                <div class="project-header">
+                    <span class="project-title">Job Training and Recruitment Platform</span>
+                    <span class="project-context">Projet Professionnel</span>
+                </div>
+                <p>Plateforme RH pour la formation et le recrutement, avec suivi des candidatures, parcours d'apprentissage et évaluation des compétences.</p>
+                <div class="project-tech"><strong>Technologies :</strong> React, Node.js, MySQL, JWT, Tailwind CSS.</div>
+            </article>
 
-      <div class="grid lg:grid-cols-2 gap-16">
-        <!-- Skill Bars -->
-        <div class="space-y-8 reveal">
-          <h3 class="text-lg font-medium tracking-tight mb-8 flex items-center gap-3">
-            <span class="iconify text-[#CCF655]" data-icon="lucide:code-2" data-width="20"></span>
-            Développement
-          </h3>
+            <article class="project-item">
+                <div class="project-header">
+                    <span class="project-title">Lynx Availability WorkBench</span>
+                    <span class="project-context">Projet Professionnel</span>
+                </div>
+                <p>Outil de pilotage de disponibilité des actifs pour analyser les arrêts, optimiser les interventions et améliorer la continuité opérationnelle.</p>
+                <div class="project-tech"><strong>Technologies :</strong> TypeScript, React, Python, Pandas, PostgreSQL.</div>
+            </article>
 
-          <div class="skill-item">
-            <div class="flex justify-between mb-2">
-              <span class="text-sm text-neutral-300">React / Next.js</span>
-              <span class="text-xs font-mono text-neutral-500">95%</span>
-            </div>
-            <div class="h-1 bg-white/5 rounded-full overflow-hidden">
-              <div class="skill-bar-fill h-full bg-gradient-to-r from-[#CCF655] to-[#FACC15] rounded-full" style="--target-width: 95%"></div>
-            </div>
-          </div>
+            <article class="project-item">
+                <div class="project-header">
+                    <span class="project-title">Reliability Study Dashboard</span>
+                    <span class="project-context">Projet Professionnel</span>
+                </div>
+                <p>Dashboard de fiabilité pour l'étude des pannes récurrentes, calcul des KPI de maintenance et priorisation des actions correctives.</p>
+                <div class="project-tech"><strong>Technologies :</strong> Power BI, Python, FastAPI, SQL Server.</div>
+            </article>
 
-          <div class="skill-item">
-            <div class="flex justify-between mb-2">
-              <span class="text-sm text-neutral-300">TypeScript</span>
-              <span class="text-xs font-mono text-neutral-500">90%</span>
-            </div>
-            <div class="h-1 bg-white/5 rounded-full overflow-hidden">
-              <div class="skill-bar-fill h-full bg-gradient-to-r from-[#CCF655] to-[#FACC15] rounded-full" style="--target-width: 90%"></div>
-            </div>
-          </div>
+            <article class="project-item">
+                <div class="project-header">
+                    <span class="project-title">Water Treatment Estimator Platform</span>
+                    <span class="project-context">Projet Professionnel</span>
+                </div>
+                <p>Application d'estimation pour les projets de traitement d'eau, avec calcul de dimensionnement, coûts prévisionnels et génération de rapports.</p>
+                <div class="project-tech"><strong>Technologies :</strong> React, Django, PostgreSQL, Docker, ReportLab.</div>
+            </article>
 
-          <div class="skill-item">
-            <div class="flex justify-between mb-2">
-              <span class="text-sm text-neutral-300">Node.js / Express</span>
-              <span class="text-xs font-mono text-neutral-500">85%</span>
-            </div>
-            <div class="h-1 bg-white/5 rounded-full overflow-hidden">
-              <div class="skill-bar-fill h-full bg-gradient-to-r from-[#CCF655] to-[#FACC15] rounded-full" style="--target-width: 85%"></div>
-            </div>
-          </div>
+            <article class="project-item">
+                <div class="project-header">
+                    <span class="project-title">Invest RDC</span>
+                    <span class="project-context">Projet Professionnel</span>
+                </div>
+                <p>Portail d'information et de promotion d'investissements en RDC, avec présentation des opportunités sectorielles et gestion de demandes de contact.</p>
+                <div class="project-tech"><strong>Technologies :</strong> Next.js, TypeScript, Node.js, PostgreSQL.</div>
+                <div class="screenshot-container">
+                    <img class="project-img" src="image/rdc1.png" alt="Capture Invest RDC - écran 1">
+                </div>
+                <div class="screenshot-container">
+                    <img class="project-img" src="image/rdc2.png" alt="Capture Invest RDC - écran 2">
+                </div>
+                <div class="screenshot-container">
+                    <img class="project-img" src="image/rdc3.png" alt="Capture Invest RDC - écran 3">
+                </div>
+                <div class="screenshot-container">
+                    <img class="project-img" src="image/rdc4.png" alt="Capture Invest RDC - écran 4">
+                </div>
+            </article>
 
-          <div class="skill-item">
-            <div class="flex justify-between mb-2">
-              <span class="text-sm text-neutral-300">Tailwind CSS</span>
-              <span class="text-xs font-mono text-neutral-500">95%</span>
-            </div>
-            <div class="h-1 bg-white/5 rounded-full overflow-hidden">
-              <div class="skill-bar-fill h-full bg-gradient-to-r from-[#CCF655] to-[#FACC15] rounded-full" style="--target-width: 95%"></div>
-            </div>
-          </div>
+            <article class="project-item">
+                <div class="project-header">
+                    <span class="project-title">SPIRITUS</span>
+                    <span class="project-context">Projet Professionnel</span>
+                </div>
+                <p>Solution applicative orientée pilotage stratégique avec suivi d'objectifs, tableaux de bord métiers et consolidation des indicateurs de performance.</p>
+                <div class="project-tech"><strong>Technologies :</strong> React, Node.js, GraphQL, PostgreSQL, Docker.</div>
+                <div class="screenshot-container">
+                    <img class="project-img" src="image/spi1.png" alt="Capture SPIRITUS - écran 1">
+                </div>
+                <div class="screenshot-container">
+                    <img class="project-img" src="image/spi2.png" alt="Capture SPIRITUS - écran 2">
+                </div>
+                <div class="screenshot-container">
+                    <img class="project-img" src="image/spi4.png" alt="Capture SPIRITUS - écran 4">
+                </div>
+                <div class="screenshot-container">
+                    <img class="project-img" src="image/spi5.png" alt="Capture SPIRITUS - écran 5">
+                </div>
+                <div class="screenshot-container">
+                    <img class="project-img" src="image/spi6.png" alt="Capture SPIRITUS - écran 6">
+                </div>
+                <div class="screenshot-container">
+                    <img class="project-img" src="image/spi7.png" alt="Capture SPIRITUS - écran 7">
+                </div>
+                <div class="screenshot-container">
+                    <img class="project-img" src="image/spi8.png" alt="Capture SPIRITUS - écran 8">
+                </div>
+                <div class="screenshot-container">
+                    <img class="project-img" src="image/spilogin.png" alt="Capture SPIRITUS">
+                </div>
+            </article>
+        </section>
 
-          <div class="skill-item">
-            <div class="flex justify-between mb-2">
-              <span class="text-sm text-neutral-300">Three.js / WebGL</span>
-              <span class="text-xs font-mono text-neutral-500">75%</span>
-            </div>
-            <div class="h-1 bg-white/5 rounded-full overflow-hidden">
-              <div class="skill-bar-fill h-full bg-gradient-to-r from-[#CCF655] to-[#FACC15] rounded-full" style="--target-width: 75%"></div>
-            </div>
-          </div>
-        </div>
+        <section class="portfolio-section">
+            <h2 class="section-title">Éducation &amp; Diplômes</h2>
+            <article class="education-item">
+                <div class="education-header">
+                    <span class="education-degree">Licence en Génie Informatique</span>
+                    <span>Spécialité : Systèmes d'Information &amp; Génie Logiciel</span>
+                </div>
+                <p>
+                    Formation approfondie axée sur l'algorithmique avancée, l'architecture des systèmes, la sécurité applicative
+                    et le cycle de vie du logiciel.
+                </p>
+            </article>
+        </section>
+    </main>
 
-        <!-- Services Cards -->
-        <div class="space-y-4 reveal" style="transition-delay: 200ms;">
-          <h3 class="text-lg font-medium tracking-tight mb-8 flex items-center gap-3">
-            <span class="iconify text-[#FACC15]" data-icon="lucide:layers" data-width="20"></span>
-            Services
-          </h3>
-
-          <div class="group p-6 rounded-xl bg-neutral-900/50 border border-white/5 hover:border-[#CCF655]/20 transition-all duration-300 cursor-pointer">
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-lg bg-[#CCF655]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#CCF655]/20 transition-colors">
-                <span class="iconify text-[#CCF655]" data-icon="lucide:layout" data-width="18"></span>
-              </div>
-              <div>
-                <h4 class="text-base font-medium mb-1">Développement Front-end</h4>
-                <p class="text-sm text-neutral-500 font-light leading-relaxed">Interfaces réactives et accessibles avec React, Next.js et les dernières technologies web.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="group p-6 rounded-xl bg-neutral-900/50 border border-white/5 hover:border-[#FACC15]/20 transition-all duration-300 cursor-pointer">
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-lg bg-[#FACC15]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#FACC15]/20 transition-colors">
-                <span class="iconify text-[#FACC15]" data-icon="lucide:server" data-width="18"></span>
-              </div>
-              <div>
-                <h4 class="text-base font-medium mb-1">Développement Back-end</h4>
-                <p class="text-sm text-neutral-500 font-light leading-relaxed">APIs robustes, bases de données optimisées et architectures scalables.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="group p-6 rounded-xl bg-neutral-900/50 border border-white/5 hover:border-[#CCF655]/20 transition-all duration-300 cursor-pointer">
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-lg bg-[#CCF655]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#CCF655]/20 transition-colors">
-                <span class="iconify text-[#CCF655]" data-icon="lucide:figma" data-width="18"></span>
-              </div>
-              <div>
-                <h4 class="text-base font-medium mb-1">UI/UX Design</h4>
-                <p class="text-sm text-neutral-500 font-light leading-relaxed">Design systems, prototypes interactifs et expériences utilisateur optimisées.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="group p-6 rounded-xl bg-neutral-900/50 border border-white/5 hover:border-[#FACC15]/20 transition-all duration-300 cursor-pointer">
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-lg bg-[#FACC15]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#FACC15]/20 transition-colors">
-                <span class="iconify text-[#FACC15]" data-icon="lucide:rocket" data-width="18"></span>
-              </div>
-              <div>
-                <h4 class="text-base font-medium mb-1">Consulting Technique</h4>
-                <p class="text-sm text-neutral-500 font-light leading-relaxed">Audit de code, choix technologiques et accompagnement dans la mise en production.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonials Section -->
-  <section class="relative py-24 md:py-32 px-6">
-    <div class="section-glow-amber absolute inset-0 pointer-events-none"></div>
-    <div class="relative z-10 max-w-[1400px] mx-auto">
-      <!-- Header -->
-      <div class="text-center mb-16 reveal">
-        <span class="text-xs font-mono tracking-[0.25em] uppercase text-neutral-500 mb-4 block">04 — Témoignages</span>
-        <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium tracking-tighter gradient-text">
-          Ce qu'ils <span class="font-instrument italic font-normal" style="color: #FACC15; -webkit-text-fill-color: #FACC15;">disent</span>
-        </h2>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-8">
-        <!-- Testimonial 1 -->
-        <div class="reveal p-8 rounded-xl bg-neutral-900/50 border border-white/5 hover:border-white/10 transition-all duration-300">
-          <div class="flex items-center gap-1 mb-6">
-            <span class="iconify text-[#FACC15]" data-icon="lucide:star" data-width="14"></span>
-            <span class="iconify text-[#FACC15]" data-icon="lucide:star" data-width="14"></span>
-            <span class="iconify text-[#FACC15]" data-icon="lucide:star" data-width="14"></span>
-            <span class="iconify text-[#FACC15]" data-icon="lucide:star" data-width="14"></span>
-            <span class="iconify text-[#FACC15]" data-icon="lucide:star" data-width="14"></span>
-          </div>
-          <p class="text-neutral-400 font-light leading-relaxed mb-8">"Un développeur exceptionnel qui comprend parfaitement les enjeux business. Le résultat a dépassé toutes nos attentes."</p>
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#CCF655] to-[#FACC15] flex items-center justify-center text-black font-semibold text-sm">ML</div>
-            <div>
-              <div class="text-sm font-medium">Marie Laurent</div>
-              <div class="text-xs text-neutral-500">CEO, TechStart</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Testimonial 2 -->
-        <div class="reveal" style="transition-delay: 100ms;">
-          <div class="p-8 rounded-xl bg-neutral-900/50 border border-white/5 hover:border-white/10 transition-all duration-300 h-full flex flex-col">
-            <div class="flex items-center gap-1 mb-6">
-              <span class="iconify text-[#FACC15]" data-icon="lucide:star" data-width="14"></span>
-              <span class="iconify text-[#FACC15]" data-icon="lucide:star" data-width="14"></span>
-              <span class="iconify text-[#FACC15]" data-icon="lucide:star" data-width="14"></span>
-              <span class="iconify text-[#FACC15]" data-icon="lucide:star" data-width="14"></span>
-              <span class="iconify text-[#FACC15]" data-icon="lucide:star" data-width="14"></span>
-            </div>
-            <p class="text-neutral-400 font-light leading-relaxed mb-8 flex-1">"Travail remarquable sur la refonte de notre plateforme. La performance a augmenté de 300% et les retours utilisateurs sont unanimes."</p>
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#FACC15] to-[#CCF655] flex items-center justify-center text-black font-semibold text-sm">TD</div>
-              <div>
-                <div class="text-sm font-medium">Thomas Dubois</div>
-                <div class="text-xs text-neutral-500">CTO, DataFlow</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Testimonial 3 -->
-        <div class="reveal" style="transition-delay: 200ms;">
-          <div class="p-8 rounded-xl bg-neutral-900/50 border border-white/5 hover:border-white/10 transition-all duration-300 h-full flex flex-col">
-            <div class="flex items-center gap-1 mb-6">
-              <span class="iconify text-[#FACC15]" data-icon="lucide:star" data-width="14"></span>
-              <span class="iconify text-[#FACC15]" data-icon="lucide:star" data-width="14"></span>
-              <span class="iconify text-[#FACC15]" data-icon="lucide:star" data-width="14"></span>
-              <span class="iconify text-[#FACC15]" data-icon="lucide:star" data-width="14"></span>
-              <span class="iconify text-[#FACC15]" data-icon="lucide:star" data-width="14"></span>
-            </div>
-            <p class="text-neutral-400 font-light leading-relaxed mb-8 flex-1">"Créatif, rigoureux et toujours à l'écoute. Une collaboration fluide du début à la fin. Je recommande les yeux fermés."</p>
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#CCF655] to-[#FACC15] flex items-center justify-center text-black font-semibold text-sm">SB</div>
-              <div>
-                <div class="text-sm font-medium">Sophie Bernard</div>
-                <div class="text-xs text-neutral-500">Fondatrice, Studio Noir</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="relative py-24 md:py-32 px-6">
-    <div class="section-glow-lime absolute inset-0 pointer-events-none"></div>
-    <div class="relative z-10 max-w-[1400px] mx-auto">
-      <div class="grid lg:grid-cols-12 gap-16">
-        <!-- Left -->
-        <div class="lg:col-span-5 reveal">
-          <span class="text-xs font-mono tracking-[0.25em] uppercase text-neutral-500 mb-4 block">05 — Contact</span>
-          <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium tracking-tighter gradient-text leading-tight mb-6">
-            Travaillons<br>
-            <span class="font-instrument italic font-normal" style="color: #CCF655; -webkit-text-fill-color: #CCF655;">ensemble</span>
-          </h2>
-          <p class="text-neutral-400 font-light leading-relaxed mb-12">
-            Vous avez un projet en tête ? N'hésitez pas à me contacter. Je serais ravi d'échanger avec vous sur vos idées.
-          </p>
-
-          <!-- Contact Info -->
-          <div class="space-y-6">
-            <a href="mailto:hello@portfolio.dev" class="flex items-center gap-4 group">
-              <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-[#CCF655]/40 group-hover:bg-[#CCF655]/5 transition-all">
-                <span class="iconify text-neutral-400 group-hover:text-[#CCF655] transition-colors" data-icon="lucide:mail" data-width="18"></span>
-              </div>
-              <div>
-                <div class="text-xs text-neutral-500 font-mono tracking-wider uppercase mb-1">Email</div>
-                <div class="text-sm text-neutral-300 group-hover:text-[#CCF655] transition-colors">joelndala75@gmail.com</div>
-              </div>
-            </a>
-            <a href="#" class="flex items-center gap-4 group">
-              <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-[#CCF655]/40 group-hover:bg-[#CCF655]/5 transition-all">
-                <span class="iconify text-neutral-400 group-hover:text-[#CCF655] transition-colors" data-icon="lucide:map-pin" data-width="18"></span>
-              </div>
-              <div>
-                <div class="text-xs text-neutral-500 font-mono tracking-wider uppercase mb-1">Localisation</div>
-                <div class="text-sm text-neutral-300 group-hover:text-[#CCF655] transition-colors">Kinshasa, Democratic Republic of the Congo</div>
-              </div>
-            </a>
-          </div>
-
-          <!-- Social Links -->
-          <div class="flex items-center gap-3 mt-12">
-            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:border-[#CCF655]/40 hover:bg-[#CCF655]/5 transition-all group">
-              <span class="iconify text-neutral-500 group-hover:text-[#CCF655] transition-colors" data-icon="mdi:github" data-width="18"></span>
-            </a>
-            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:border-[#CCF655]/40 hover:bg-[#CCF655]/5 transition-all group">
-              <span class="iconify text-neutral-500 group-hover:text-[#CCF655] transition-colors" data-icon="mdi:linkedin" data-width="18"></span>
-            </a>
-            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:border-[#CCF655]/40 hover:bg-[#CCF655]/5 transition-all group">
-              <span class="iconify text-neutral-500 group-hover:text-[#CCF655] transition-colors" data-icon="mdi:twitter" data-width="18"></span>
-            </a>
-            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:border-[#CCF655]/40 hover:bg-[#CCF655]/5 transition-all group">
-              <span class="iconify text-neutral-500 group-hover:text-[#CCF655] transition-colors" data-icon="mdi:dribbble" data-width="18"></span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Right: Form -->
-        <div class="lg:col-span-7 reveal" style="transition-delay: 200ms;">
-          <form id="contact-form" class="p-8 md:p-10 rounded-2xl bg-neutral-900/50 backdrop-blur-sm border border-white/5">
-            <div class="grid md:grid-cols-2 gap-6 mb-6">
-              <div>
-                <label class="text-xs font-mono tracking-[0.2em] uppercase text-neutral-500 mb-2 block">Nom</label>
-                <input type="text" required placeholder="Votre nom" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#CCF655]/50 focus:bg-white/[0.07] transition-all">
-              </div>
-              <div>
-                <label class="text-xs font-mono tracking-[0.2em] uppercase text-neutral-500 mb-2 block">Email</label>
-                <input type="email" required placeholder="votre@email.com" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#CCF655]/50 focus:bg-white/[0.07] transition-all">
-              </div>
-            </div>
-            <div class="mb-6">
-              <label class="text-xs font-mono tracking-[0.2em] uppercase text-neutral-500 mb-2 block">Sujet</label>
-              <select class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-neutral-400 focus:outline-none focus:border-[#CCF655]/50 focus:bg-white/[0.07] transition-all appearance-none cursor-pointer">
-                <option value="">Sélectionnez un sujet</option>
-                <option value="project">Nouveau projet</option>
-                <option value="collab">Collaboration</option>
-                <option value="consulting">Consulting</option>
-                <option value="other">Autre</option>
-              </select>
-            </div>
-            <div class="mb-8">
-              <label class="text-xs font-mono tracking-[0.2em] uppercase text-neutral-500 mb-2 block">Message</label>
-              <textarea required rows="5" placeholder="Décrivez votre projet..." class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#CCF655]/50 focus:bg-white/[0.07] transition-all resize-none"></textarea>
-            </div>
-            <button type="submit" class="magnetic-btn w-full md:w-auto inline-flex items-center justify-center gap-2 bg-white text-black text-sm font-semibold uppercase tracking-wider px-8 py-4 rounded-full">
-              Envoyer le message
-              <span class="iconify" data-icon="lucide:send" data-width="16"></span>
-            </button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="relative py-12 px-6 border-t border-white/5">
-    <div class="max-w-[1400px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-3">
-        <span class="font-instrument text-xl">Portfolio</span>
-        <span class="text-neutral-700">·</span>
-        <span class="text-xs text-neutral-600 font-light">© 2026 Tous droits réservés JOEL NDALA KAVULA</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-green-400 pulse-dot"></span>
-        <span class="text-xs text-neutral-500 font-light">Conçu et développé avec passion</span>
-      </div>
-      <a href="#" class="text-xs text-neutral-600 hover:text-[#CCF655] transition-colors flex items-center gap-1">
-        Retour en haut
-        <span class="iconify" data-icon="lucide:arrow-up" data-width="12"></span>
-      </a>
-    </div>
-  </footer>
-
-  <script>
-    // ===== Mobile Menu =====
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const menuLine1 = document.getElementById('menu-line-1');
-    const menuLine2 = document.getElementById('menu-line-2');
-    let menuOpen = false;
-
-    menuToggle.addEventListener('click', () => {
-      menuOpen = !menuOpen;
-      mobileMenu.classList.toggle('open');
-      if (menuOpen) {
-        menuLine1.style.transform = 'rotate(45deg) translateY(3px)';
-        menuLine2.style.transform = 'rotate(-45deg) translateY(-3px)';
-      } else {
-        menuLine1.style.transform = '';
-        menuLine2.style.transform = '';
-      }
-    });
-
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        menuOpen = false;
-        mobileMenu.classList.remove('open');
-        menuLine1.style.transform = '';
-        menuLine2.style.transform = '';
-      });
-    });
-
-    // ===== Scroll Reveal =====
-    const revealElements = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-    revealElements.forEach(el => revealObserver.observe(el));
-
-    // ===== Skill Bars Animation =====
-    const skillBars = document.querySelectorAll('.skill-bar-fill');
-    const skillObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animated');
-        }
-      });
-    }, { threshold: 0.5 });
-
-    skillBars.forEach(bar => skillObserver.observe(bar));
-
-    // ===== Counter Animation =====
-    const counters = document.querySelectorAll('.counter');
-    const counterObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const counter = entry.target;
-          const target = parseInt(counter.dataset.target);
-          let current = 0;
-          const increment = target / 60;
-          const timer = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-              counter.textContent = target + '+';
-              clearInterval(timer);
-            } else {
-              counter.textContent = Math.floor(current);
-            }
-          }, 25);
-          counterObserver.unobserve(counter);
-        }
-      });
-    }, { threshold: 0.5 });
-
-    counters.forEach(c => counterObserver.observe(c));
-
-    // ===== Toast Function =====
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const icon = type === 'success' ? 'lucide:check-circle' : 'lucide:alert-circle';
-      const color = type === 'success' ? '#CCF655' : '#FACC15';
-
-      toast.className = 'toast-in flex items-center gap-3 px-5 py-4 rounded-xl bg-neutral-900/95 backdrop-blur-xl border border-white/10 shadow-2xl min-w-[280px]';
-      toast.innerHTML = `
-        <span class="iconify flex-shrink-0" data-icon="${icon}" data-width="18" style="color: ${color}"></span>
-        <span class="text-sm text-neutral-300">${message}</span>
-      `;
-      container.appendChild(toast);
-
-      setTimeout(() => {
-        toast.classList.remove('toast-in');
-        toast.classList.add('toast-out');
-        setTimeout(() => toast.remove(), 400);
-      }, 3500);
-    }
-
-    // ===== Contact Form =====
-    document.getElementById('contact-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const btn = e.target.querySelector('button[type="submit"]');
-      btn.innerHTML = `<span class="iconify animate-spin" data-icon="lucide:loader-2" data-width="16"></span> Envoi en cours...`;
-      btn.disabled = true;
-
-      setTimeout(() => {
-        showToast('Message envoyé avec succès !');
-        e.target.reset();
-        btn.innerHTML = `Envoyer le message <span class="iconify" data-icon="lucide:send" data-width="16"></span>`;
-        btn.disabled = false;
-      }, 1500);
-    });
-
-    // ===== Active Nav Link on Scroll =====
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-link');
-
-    window.addEventListener('scroll', () => {
-      let current = '';
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop - 200;
-        if (scrollY >= sectionTop) {
-          current = section.getAttribute('id');
-        }
-      });
-
-      navLinks.forEach(link => {
-        link.classList.remove('text-[#CCF655]');
-        link.classList.add('text-neutral-400');
-        if (link.getAttribute('href') === `#${current}`) {
-          link.classList.add('text-[#CCF655]');
-          link.classList.remove('text-neutral-400');
-        }
-      });
-    });
-
-    // ===== Nav background on scroll =====
-    const nav = document.querySelector('nav > div');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 100) {
-        nav.style.borderColor = 'rgba(255,255,255,0.15)';
-      } else {
-        nav.style.borderColor = 'rgba(255,255,255,0.1)';
-      }
-    });
-  </script>
+    <footer class="portfolio-footer">
+        &copy; 2026 Joel Ndala Kavula. Tous droits réservés.
+    </footer>
 </body>
 </html>
